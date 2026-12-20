@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Elly's Events</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Elly's Events">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="luxe">
+  <header class="bar">
+    <button class="menu-btn" type="button" data-i18n="menu">Menu</button>
+    <a class="brand" href="/">ELLY'S EVENTS<small data-i18n="subtitle"></small></a>
+    <nav class="nav">
+      <a href="/" data-i18n="navHome"></a>
+      <a href="/services" data-i18n="navServices"></a>
+      <a href="/galerie" data-i18n="navGallery"></a>
+      <a href="/invitations" data-i18n="navInvitations">Invitations</a>
+      <a href="/avis" data-i18n="navReviews"></a>
+      <a href="/contact" data-i18n="navContact"></a>
+    </nav>
+    <span class="langs"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></span>
+  </header>
+  <main class="section">
+    <div class="wrap">
+      <p class="kicker" data-i18n="contactTitle"></p>
+      <h1 data-i18n="contactTitle"></h1>
+      <p class="lede" id="contactLede">Prêt à donner vie à votre événement de rêve ? Contactez notre équipe pour une consultation personnalisée et sans engagement. Nous serons ravis de discuter de votre projet et de vous proposer une création sur mesure qui reflète parfaitement votre vision.</p>
+      <div class="split">
+        <form class="panel form" id="bookForm">
+          <label><span data-i18n="name"></span><input name="fullName" required></label>
+          <label><span data-i18n="phone"></span><input name="phone" required></label>
+          <label><span data-i18n="email"></span><input name="email" type="email" required></label>
+          <label><span data-i18n="eventType"></span><select name="eventType" id="eventType" required></select></label>
+          <label><span data-i18n="date"></span><input name="preferredDate" type="date" required></label>
+          <label><span data-i18n="guests"></span><input name="guestCount" inputmode="numeric"></label>
+          <label><span data-i18n="budget"></span>
+            <select name="budget" id="budget"></select>
+          </label>
+          <label><span data-i18n="message"></span><textarea name="message" rows="5"></textarea></label>
+          <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn btn-solid" type="submit" data-i18n="send"></button>
+          <p class="note" id="bookNote"></p>
+        </form>
+        <div class="stack">
+          <div class="panel" id="contactInfo"></div>
+          <iframe class="map" id="map" title="Lyon" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><span>© <span id="year"></span> Elly's Events · Lyon</span></div></footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>

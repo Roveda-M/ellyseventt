@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" fill="#FFFDF9"/>
+  <rect x="16" y="16" width="208" height="208" fill="none" stroke="#2C1810" stroke-width="4"/>
+  <text x="120" y="112" text-anchor="middle" font-family="Georgia" font-size="18" fill="#2C1810">ellysevent.fr</text>
+  <text x="120" y="136" text-anchor="middle" font-family="Georgia" font-size="12" fill="#3D2B1F">QR</text>
+</svg>

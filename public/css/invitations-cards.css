@@ -1,0 +1,584 @@
+.invite {
+  --ink: #2C1810;
+  --paper: #FBF6EE;
+  --frame: inset 0 0 0 10px var(--paper), inset 0 0 0 12px var(--accent), inset 0 0 0 18px var(--paper), inset 0 0 0 19px var(--accent);
+  width: 148mm;
+  height: 210mm;
+  margin: 0;
+  padding: 30mm 16mm 56mm;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 165, 116, 0.28), transparent 42%),
+    repeating-linear-gradient(45deg, rgba(212, 165, 116, 0.07) 0 1px, transparent 1px 12px);
+  font-family: "Playfair Display", Georgia, serif;
+  box-shadow: 0 18px 40px rgba(44, 24, 16, 0.12), var(--frame);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.invite * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.invite .orn { position: absolute; inset: 0; pointer-events: none; color: var(--accent, #C9A96E); }
+.invite .plate { position: absolute; inset: 0; width: 100%; height: 100%; }
+.invite .sprig { position: absolute; top: 11mm; left: 50%; width: 62mm; height: 22mm; transform: translateX(-50%); }
+.invite .wreath, .invite .bunch, .invite .clouds, .invite .medal { display: none; }
+.invite .bow { position: absolute; left: 50%; bottom: 8mm; width: 70%; height: auto; transform: translateX(-50%); z-index: 3; filter: drop-shadow(0 8px 6px rgba(90, 55, 20, 0.28)); }
+.invite .bunch { position: absolute; top: 8mm; right: 8mm; width: 34mm; height: auto; }
+.invite .clouds { position: absolute; top: 10mm; left: 8%; width: 84%; height: auto; opacity: 0.9; }
+.invite .medal { position: absolute; top: 8mm; left: 50%; width: 28mm; height: 28mm; transform: translateX(-50%); }
+.invite .corner { position: absolute; width: 58px; height: 58px; color: var(--accent); }
+.invite .corner svg, .invite .rule svg { width: 100%; height: 100%; display: block; }
+.invite .c1 { top: 9mm; left: 8mm; }
+.invite .c2 { top: 9mm; right: 8mm; transform: scaleX(-1); }
+.invite .c3 { bottom: 9mm; left: 8mm; transform: scaleY(-1); }
+.invite .c4 { bottom: 9mm; right: 8mm; transform: scale(-1); }
+.invite .sheet { position: relative; z-index: 4; width: min(86%, 42ch); display: flex; flex-direction: column; align-items: center; }
+.invite .kind { margin: 0 0 8px; letter-spacing: 0.34em; text-transform: uppercase; font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; }
+.invite .names { margin: 0; font-weight: 500; font-size: 40px; line-height: 1.05; letter-spacing: 0.03em; }
+.invite .rule { display: flex; align-items: center; gap: 8px; width: 72%; margin: 12px 0; color: var(--accent); }
+.invite .rule span { flex: 1; height: 1px; background: currentColor; box-shadow: 0 4px 0 currentColor; }
+.invite .rule svg { width: 22px; height: 22px; flex: none; }
+.invite .msg { margin: 0 0 12px; max-width: 36ch; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.35; }
+.invite .when, .invite .where, .invite .rsvp { margin: 0; font-family: Inter, sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 0.08em; }
+.invite .where { margin-top: 6px; text-transform: uppercase; font-size: 12px; }
+.invite .rsvp { margin-top: 16px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; }
+
+.invite.t-classique-dore {
+  --paper: #FBF6EE;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(255, 248, 230, 0.9), transparent 36%),
+    repeating-linear-gradient(30deg, rgba(201, 169, 110, 0.16) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-30deg, rgba(201, 169, 110, 0.12) 0 1px, transparent 1px 9px),
+    linear-gradient(#FBF6EE, #F3E4CC);
+}
+.invite.t-classique-dore .names { font-style: italic; letter-spacing: 0.06em; }
+.invite.t-classique-dore .msg::first-letter { font-family: "Great Vibes", cursive; font-size: 1.7em; font-style: normal; }
+
+.invite.t-romantique-floral {
+  --paper: #F8E7E2;
+  --ink: #6E3B45;
+  --accent: #B76E79;
+  --frame: inset 0 0 0 8px rgba(248, 231, 226, 0.72), inset 0 0 0 10px #C98986, inset 0 0 0 16px rgba(248, 231, 226, 0.8);
+  background-image:
+    linear-gradient(180deg, #FDECE7, #F3D5D0);
+}
+.invite.t-romantique-floral .names { font-family: "Great Vibes", cursive; font-size: 58px; font-weight: 400; color: #6E3B45; }
+.invite.t-romantique-floral .corner { width: 72px; height: 72px; }
+
+.invite.t-moderne-minimaliste {
+  --paper: #FFFdf8;
+  --frame: inset 14mm 12mm 0 0 #C9A96E, inset 0 0 14mm 12mm #C9A96E;
+  background-image:
+    linear-gradient(90deg, transparent 18mm, rgba(212, 165, 116, 0.35) 18mm 18.4mm, transparent 18.4mm),
+    linear-gradient(#fff, #F7F1E8);
+  justify-content: flex-end;
+  padding-bottom: 28mm;
+}
+.invite.t-moderne-minimaliste .sheet { align-items: flex-start; text-align: left; width: 78%; }
+.invite.t-moderne-minimaliste .names { text-transform: uppercase; letter-spacing: 0.14em; font-size: 30px; font-style: normal; }
+.invite.t-moderne-minimaliste .kind { letter-spacing: 0.46em; }
+.invite.t-moderne-minimaliste .c1, .invite.t-moderne-minimaliste .c3 { display: none; }
+
+.invite.t-jardin-enchante {
+  --paper: #EFE8D8;
+  --ink: #3E4A34;
+  --accent: #7D8A62;
+  --frame: inset 0 0 0 9px #EFE8D8, inset 0 0 0 11px #7D8A62, inset 0 0 0 15px #EFE8D8, inset 0 0 0 16px #C9A96E;
+  background-image:
+    radial-gradient(circle at 0 100%, rgba(125, 138, 98, 0.35), transparent 32%),
+    radial-gradient(circle at 100% 0, rgba(125, 138, 98, 0.28), transparent 28%),
+    linear-gradient(#F4F0E2, #E4DCC4);
+}
+.invite.t-jardin-enchante .names { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 46px; color: #3E4A34; }
+
+.invite.t-royal-luxe {
+  --paper: #F8F1E4;
+  --frame: inset 0 0 0 3px #C9A96E, inset 0 0 0 8px #F8F1E4, inset 0 0 0 10px #2C1810, inset 0 0 0 16px #F8F1E4, inset 0 0 0 18px #C9A96E;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(212, 165, 116, 0.35), transparent 46%),
+    repeating-linear-gradient(0deg, rgba(44, 24, 16, 0.04) 0 1px, transparent 1px 8px),
+    linear-gradient(#FBF6EC, #EEDDBF);
+}
+.invite.t-royal-luxe .names { letter-spacing: 0.12em; text-transform: uppercase; font-size: 32px; }
+.invite.t-royal-luxe .kind { color: #8A6230; }
+
+.invite.t-promesse-eternelle {
+  --paper: #F8E8E4;
+  --accent: #B76E79;
+  --ink: #5C3340;
+  --frame: inset 0 0 0 8px rgba(248, 232, 228, 0.8), inset 0 0 0 9px #B76E79;
+  background-image:
+    radial-gradient(circle at 60% 40%, rgba(183, 110, 121, 0.22), transparent 36%),
+    linear-gradient(#FFF6F3, #F3D9D4);
+}
+.invite.t-promesse-eternelle .names { font-family: "Great Vibes", cursive; font-size: 54px; font-weight: 400; color: #8C4A58; }
+
+.invite.t-soiree-chic {
+  --paper: #3A2428;
+  --ink: #F8EDE6;
+  --accent: #E4B4A8;
+  --frame: inset 0 0 0 8px #3A2428, inset 0 0 0 9px #E4B4A8, inset 0 0 0 14px #3A2428, inset 0 0 0 15px rgba(228, 180, 168, 0.7);
+  background-image:
+    linear-gradient(165deg, #4A3036, #241418);
+}
+.invite.t-soiree-chic .names { letter-spacing: 0.16em; text-transform: uppercase; font-size: 28px; }
+.invite.t-soiree-chic .kind, .invite.t-soiree-chic .when, .invite.t-soiree-chic .where, .invite.t-soiree-chic .rsvp { color: #E4B4A8; }
+
+.invite.t-douceur-pastel {
+  --paper: #F8E4EA;
+  --accent: #D9899A;
+  --ink: #6A3E4A;
+  background-image:
+    linear-gradient(#FDEFF2, #F6D5DE);
+}
+.invite.t-douceur-pastel .names { font-family: "Great Vibes", cursive; font-size: 52px; font-weight: 400; }
+.invite.t-douceur-pastel .sheet { width: 80%; }
+
+.invite.t-elegance-parisienne {
+  --paper: #FFFDF9;
+  --accent: #C49A6C;
+  --frame: inset 0 0 0 12px #FFFDF9, inset 0 0 0 13px #C49A6C;
+  background-image:
+    linear-gradient(#fff, #fff) center / 70% 78% no-repeat,
+    repeating-linear-gradient(90deg, rgba(196, 154, 108, 0.35) 0 1px, transparent 1px 7px),
+    linear-gradient(#F6EFE6, #EADCC8);
+  justify-content: flex-start;
+  padding-top: 24mm;
+}
+.invite.t-elegance-parisienne .names { font-style: italic; letter-spacing: 0.08em; }
+
+.invite.t-lumiere-amour {
+  --paper: #FBF3E6;
+  --accent: #D4A574;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(255, 244, 214, 0.95), transparent 34%),
+    linear-gradient(#FFF8EC, #F3E0C4);
+  box-shadow: 0 18px 40px rgba(44, 24, 16, 0.12), inset 0 0 80px rgba(212, 165, 116, 0.35), var(--frame);
+}
+.invite.t-lumiere-amour .names { font-family: "Great Vibes", cursive; font-size: 56px; font-weight: 400; }
+
+.invite.t-fete-royale {
+  --paper: #F8EBD6;
+  --accent: #8C3A4A;
+  --ink: #3A1C22;
+  --frame: inset 0 0 0 0 #8C3A4A;
+  background-image:
+    linear-gradient(#8C3A4A, #8C3A4A) top / 100% 22mm no-repeat,
+    linear-gradient(#8C3A4A, #8C3A4A) bottom / 100% 16mm no-repeat,
+    linear-gradient(#F8EBD6, #F3D7A8);
+  padding-top: 28mm;
+  align-items: flex-start;
+}
+.invite.t-fete-royale .kind { color: #F8EBD6; letter-spacing: 0.4em; margin-top: -18mm; margin-bottom: 18mm; }
+.invite.t-fete-royale .names { font-size: 64px; color: #8C3A4A; }
+.invite.t-fete-royale .c1, .invite.t-fete-royale .c2 { color: #F8EBD6; }
+
+.invite.t-anniversaire-chic {
+  --paper: #FFF9F2;
+  --accent: #C47B2B;
+  --frame: inset 0 16mm 0 16mm #C47B2B, inset 0 18mm 0 18mm #FFF9F2, inset 0 19mm 0 19mm #8C3A4A;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(196, 123, 43, 0.15) 0 8px, transparent 8px 18px),
+    linear-gradient(#FFF9F2, #F6E2C0);
+}
+.invite.t-anniversaire-chic .names { font-size: 68px; letter-spacing: 0.02em; color: #8C3A4A; }
+.invite.t-anniversaire-chic .sheet { width: 70%; }
+
+.invite.t-garden-party {
+  --paper: #F4EFE0;
+  --accent: #C45C26;
+  --ink: #4A2E1B;
+  background-image:
+    linear-gradient(115deg, transparent 40%, rgba(196, 92, 38, 0.35) 40% 42%, transparent 42%),
+    linear-gradient(65deg, transparent 30%, rgba(140, 58, 74, 0.28) 30% 32%, transparent 32%),
+    linear-gradient(#F7F3E6, #E7D7B4);
+}
+.invite.t-garden-party .names { font-family: "Cormorant Garamond", Georgia, serif; font-size: 48px; }
+.invite.t-garden-party .sheet { transform: rotate(-1.5deg); }
+
+.invite.t-nuit-etoilee {
+  --paper: #2A140F;
+  --ink: #F8EBD6;
+  --accent: #E2B657;
+  --frame: inset 0 0 0 7px #2A140F, inset 0 0 0 8px #E2B657;
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(226, 182, 87, 0.18), transparent 40%),
+    linear-gradient(#3A1C16, #140B09);
+}
+.invite.t-nuit-etoilee .names { font-family: "Great Vibes", cursive; font-size: 58px; font-weight: 400; color: #F8EBD6; }
+.invite.t-nuit-etoilee .kind, .invite.t-nuit-etoilee .when, .invite.t-nuit-etoilee .where, .invite.t-nuit-etoilee .rsvp { color: #E2B657; }
+
+.invite.t-joyeux-classique {
+  --paper: #FFF8F0;
+  --accent: #C97B8A;
+  background-image:
+    linear-gradient(#D4A574, #D4A574) left top / 18px 18px no-repeat,
+    linear-gradient(#8C3A4A, #8C3A4A) right top / 14px 14px no-repeat,
+    linear-gradient(#7D8A62, #7D8A62) left bottom / 16px 16px no-repeat,
+    linear-gradient(#C45C26, #C45C26) right bottom / 12px 12px no-repeat,
+    linear-gradient(#FFF8F0, #F6E4D4);
+}
+.invite.t-joyeux-classique .names { font-size: 52px; color: #8C3A4A; }
+.invite.t-joyeux-classique .rule span { height: 4px; border-radius: 4px; box-shadow: none; background: repeating-linear-gradient(90deg, #C97B8A 0 8px, #E2B657 8px 14px, #7D8A62 14px 20px); }
+
+.invite.t-petit-ange {
+  --paper: #F8EFE8;
+  --accent: #E7B7A5;
+  --ink: #6A4A42;
+  --frame: inset 0 0 0 8px rgba(248, 239, 232, 0.8), inset 0 0 0 9px #E7B7A5;
+  background-image:
+    linear-gradient(#FFF6F1, #F3E0D4);
+}
+.invite.t-petit-ange .names { font-family: "Great Vibes", cursive; font-size: 52px; font-weight: 400; color: #A86B5D; }
+
+.invite.t-bienvenue-bebe {
+  --paper: #E7F3EE;
+  --accent: #7FAE9A;
+  --ink: #35584C;
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.8), transparent 30%),
+    linear-gradient(#F4FBF8, #D7EBE3);
+}
+.invite.t-bienvenue-bebe .names { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 46px; }
+.invite.t-bienvenue-bebe .sheet { width: 84%; }
+
+.invite.t-douceur-celeste {
+  --paper: #E7EEF8;
+  --accent: #8AA4C8;
+  --ink: #3E5168;
+  background-image:
+    linear-gradient(#F7FAFF, #D5E2F2);
+}
+.invite.t-douceur-celeste .names { font-family: "Great Vibes", cursive; font-size: 50px; font-weight: 400; }
+.invite.t-douceur-celeste .c2 { top: 16mm; }
+
+.invite.t-jardin-de-roses {
+  --paper: #F8EEEA;
+  --accent: #D7A3A8;
+  --ink: #6E4550;
+  background-image:
+    radial-gradient(circle at 8% 50%, rgba(215, 163, 168, 0.45), transparent 24%),
+    radial-gradient(circle at 92% 50%, rgba(215, 163, 168, 0.4), transparent 24%),
+    repeating-linear-gradient(180deg, rgba(215, 163, 168, 0.15) 0 1px, transparent 1px 14px),
+    linear-gradient(#FFF7F5, #F0D9D6);
+}
+.invite.t-jardin-de-roses .names { font-style: italic; color: #8C5962; }
+.invite.t-jardin-de-roses .corner { width: 70px; height: 70px; }
+
+.invite.t-etoile-filante {
+  --paper: #F7F1E4;
+  --accent: #E2B657;
+  --ink: #6A5430;
+  background-image:
+    linear-gradient(128deg, transparent 46%, rgba(226, 182, 87, 0.7) 46% 47%, transparent 47%),
+    linear-gradient(#FFF9EE, #F3E6C8);
+}
+.invite.t-etoile-filante .names { font-family: "Great Vibes", cursive; font-size: 50px; font-weight: 400; }
+.invite.t-etoile-filante .sheet { align-items: flex-end; text-align: right; }
+
+.invite.t-sacre-solennel {
+  --paper: #FBF8F2;
+  --ink: #2C1810;
+  --accent: #6E2E3C;
+  --frame: inset 0 0 0 6px #FBF8F2, inset 0 0 0 7px #2C1810, inset 0 0 0 11px #FBF8F2, inset 0 0 0 12px #6E2E3C, inset 0 0 0 16px #FBF8F2, inset 0 0 0 17px #2C1810;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 30%),
+    repeating-linear-gradient(0deg, rgba(44, 24, 16, 0.03) 0 1px, transparent 1px 4px),
+    linear-gradient(#FFFdf8, #EFE6D6);
+}
+.invite.t-sacre-solennel .names { letter-spacing: 0.14em; text-transform: uppercase; font-size: 28px; }
+.invite.t-sacre-solennel .msg { font-style: normal; letter-spacing: 0.04em; }
+
+.invite.t-lumiere-divine {
+  --paper: #F7F1E4;
+  --accent: #C9A96E;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(255, 236, 190, 0.95), transparent 28%),
+    linear-gradient(#FBF6EA, #E8D7B4);
+  box-shadow: 0 18px 40px rgba(44, 24, 16, 0.12), inset 0 0 70px rgba(201, 169, 110, 0.45), var(--frame);
+}
+.invite.t-lumiere-divine .names { font-style: italic; letter-spacing: 0.08em; }
+.invite.t-lumiere-divine .sheet { margin-top: 8mm; }
+
+.invite.t-tradition-noble {
+  --paper: #F6EFE3;
+  --accent: #6E2E3C;
+  --frame: inset 0 0 0 2px #2C1810, inset 0 0 0 6px #F6EFE3, inset 0 0 0 7px #C9A96E, inset 0 0 0 12px #F6EFE3, inset 0 0 0 13px #2C1810;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(110, 46, 60, 0.06), transparent 50%),
+    repeating-linear-gradient(90deg, rgba(44, 24, 16, 0.04) 0 1px, transparent 1px 10px),
+    linear-gradient(#F8F3EA, #E9DCC6);
+}
+.invite.t-tradition-noble .kind,
+.invite.t-tradition-noble .names,
+.invite.t-tradition-noble .msg,
+.invite.t-tradition-noble .when,
+.invite.t-tradition-noble .where,
+.invite.t-tradition-noble .rsvp { font-family: "Cormorant Garamond", Georgia, serif; }
+.invite.t-tradition-noble .names { letter-spacing: 0.18em; text-transform: uppercase; font-size: 30px; }
+
+.invite.t-purete {
+  --paper: #F4F7F8;
+  --accent: #8A8F86;
+  --ink: #2E3330;
+  --frame: inset 0 0 0 14mm rgba(255, 255, 255, 0.35);
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.7) 0 20%, transparent 20% 40%, rgba(255, 255, 255, 0.45) 40% 55%, transparent 55%),
+    linear-gradient(#F7F7F5, #E4E2DC);
+}
+.invite.t-purete .names { font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; font-size: 26px; }
+.invite.t-purete .msg { font-style: normal; }
+.invite.t-purete .corner { opacity: 0.8; }
+
+.invite.t-harmonie {
+  --paper: #F7F2EB;
+  --accent: #6E7A4E;
+  --ink: #2F3824;
+  --frame: inset 0 0 0 10px #F7F2EB, inset 0 0 0 11px #6E7A4E;
+  background-image:
+    linear-gradient(#F7F2EB, #F7F2EB) center / 78% 70% no-repeat,
+    repeating-linear-gradient(90deg, rgba(110, 122, 78, 0.25) 0 2px, transparent 2px 8px),
+    linear-gradient(#EFE8DC, #E4D8C4);
+}
+.invite.t-harmonie .names { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 42px; }
+.invite.t-harmonie .rule { width: 86%; }
+
+.invite.t-business-premium {
+  --paper: #1A2332;
+  --ink: #F4F1EA;
+  --accent: #C9A96E;
+  --frame: inset 0 0 0 8px #1A2332, inset 0 0 0 9px #C9A96E;
+  background-image:
+    linear-gradient(#C9A96E, #C9A96E) top / 100% 28mm no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 16px),
+    linear-gradient(160deg, #243044, #121820);
+  justify-content: flex-start;
+  padding-top: 36mm;
+}
+.invite.t-business-premium .kind { color: #C9A96E; margin: 0 0 14px; letter-spacing: 0.42em; }
+.invite.t-business-premium .names { text-transform: uppercase; letter-spacing: 0.16em; font-size: 30px; }
+.invite.t-business-premium .msg { font-style: normal; font-family: Inter, sans-serif; font-size: 14px; letter-spacing: 0.04em; }
+.invite.t-business-premium .c1, .invite.t-business-premium .c2 { color: #1A2332; }
+
+.invite.t-conference-prestige {
+  --paper: #F4F5F7;
+  --ink: #1A2332;
+  --accent: #9CA3AF;
+  --frame: inset 0 0 0 0 transparent;
+  background-image:
+    repeating-linear-gradient(#1A2332 0 12px, #C9A96E 12px 15px) left / 7px 100% no-repeat,
+    repeating-linear-gradient(0deg, rgba(26, 35, 50, 0.05) 0 1px, transparent 1px 7px),
+    linear-gradient(#F7F7F8, #E6E8EC);
+  justify-content: center;
+}
+.invite.t-conference-prestige .sheet { align-items: flex-start; text-align: left; padding-left: 8mm; }
+.invite.t-conference-prestige .names { text-transform: uppercase; letter-spacing: 0.1em; font-size: 28px; font-family: Inter, sans-serif; }
+.invite.t-conference-prestige .c1, .invite.t-conference-prestige .c3 { display: none; }
+
+.invite.t-gala-elegant {
+  --paper: #14181F;
+  --ink: #F4F1EA;
+  --accent: #C9A96E;
+  --frame: inset 0 0 0 5px #C9A96E, inset 0 0 0 10px #14181F, inset 0 0 0 11px rgba(201, 169, 110, 0.8);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.2), transparent 40%),
+    repeating-linear-gradient(135deg, rgba(201, 169, 110, 0.08) 0 1px, transparent 1px 14px),
+    linear-gradient(#1C2430, #0E1218);
+}
+.invite.t-gala-elegant .names { font-style: italic; letter-spacing: 0.08em; font-size: 36px; }
+.invite.t-gala-elegant .kind, .invite.t-gala-elegant .when, .invite.t-gala-elegant .where, .invite.t-gala-elegant .rsvp { color: #C9A96E; }
+
+.invite.t-seminaire-moderne {
+  --paper: #F7F5F2;
+  --ink: #1A2332;
+  --accent: #1A2332;
+  --frame: inset 0 0 0 1px #D5D8DE;
+  background-image:
+    linear-gradient(#1A2332, #1A2332) 16mm 16mm / 28px 2px no-repeat,
+    linear-gradient(#C9A96E, #C9A96E) 16mm 20mm / 16px 2px no-repeat,
+    linear-gradient(180deg, #fff 0 36%, #F3F4F6 36% 100%);
+}
+.invite.t-seminaire-moderne .sheet { align-items: flex-start; text-align: left; }
+.invite.t-seminaire-moderne .names { font-family: Inter, sans-serif; font-weight: 500; letter-spacing: -0.03em; font-size: 34px; }
+.invite.t-seminaire-moderne .msg { font-family: Inter, sans-serif; font-style: normal; font-size: 15px; }
+.invite.t-seminaire-moderne .corner { width: 36px; height: 36px; }
+
+.invite.t-cocktail-corporate {
+  --paper: #1A2332;
+  --ink: #F4F1EA;
+  --accent: #C9A96E;
+  --frame: inset 0 0 0 0 transparent;
+  background-image:
+    linear-gradient(135deg, rgba(201, 169, 110, 0.16) 25%, transparent 25%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 18px),
+    linear-gradient(160deg, #243044 40%, #10161E 40%);
+}
+.invite.t-cocktail-corporate .names { letter-spacing: 0.2em; text-transform: uppercase; font-size: 26px; }
+.invite.t-cocktail-corporate .sheet { width: 80%; }
+.invite.t-cocktail-corporate .kind, .invite.t-cocktail-corporate .rsvp { color: #C9A96E; }
+
+.invite.t-art-deco {
+  --paper: #16120E;
+  --ink: #F8F1E4;
+  --accent: #E4C27A;
+  --frame: inset 0 0 0 8px #16120E, inset 0 0 0 10px #E4C27A, inset 0 0 0 14px #16120E, inset 0 0 0 15px #E4C27A;
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% 8%, rgba(228, 194, 122, 0.45) 0 6deg, transparent 6deg 14deg),
+    repeating-linear-gradient(90deg, rgba(228, 194, 122, 0.15) 0 1px, transparent 1px 18px),
+    linear-gradient(#2A2218, #0E0C0A);
+}
+.invite.t-art-deco .names { letter-spacing: 0.22em; text-transform: uppercase; font-size: 26px; color: #F8F1E4; }
+.invite.t-art-deco .kind, .invite.t-art-deco .when, .invite.t-art-deco .where, .invite.t-art-deco .rsvp { color: #E4C27A; }
+.invite.t-art-deco .bow { display: none; }
+
+.invite.t-arche-or-rose {
+  --paper: #F8E4E6;
+  --ink: #6A3040;
+  --accent: #B76E79;
+  --frame: inset 0 0 0 10px #F8E4E6, inset 0 0 0 12px #B76E79;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, transparent 0 38%, #B76E79 38% 39.2%, transparent 39.2%),
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.7), transparent 28%),
+    linear-gradient(#FFF5F6, #F3D0D6);
+}
+.invite.t-arche-or-rose .names { font-family: "Great Vibes", cursive; font-size: 54px; font-weight: 400; color: #8C4454; }
+
+.invite.t-deco-pop {
+  --paper: #FBF3E4;
+  --ink: #3A1C22;
+  --accent: #C45C26;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(196, 92, 38, 0.12) 0 12px, transparent 12px 24px),
+    linear-gradient(#FFF8EE, #F6E0C4);
+}
+.invite.t-deco-pop .names { font-size: 62px; color: #8C3A4A; }
+
+.invite.t-mobile-blush {
+  --paper: #FDEFF3;
+  --ink: #7A4E5C;
+  --accent: #E7A8B8;
+  background-image:
+    linear-gradient(#E7A8B8, #E7A8B8) 22% 18mm / 1px 28mm no-repeat,
+    linear-gradient(#E7A8B8, #E7A8B8) 50% 14mm / 1px 22mm no-repeat,
+    linear-gradient(#E7A8B8, #E7A8B8) 76% 20mm / 1px 26mm no-repeat,
+    linear-gradient(#FFF7F9, #F8E0E8);
+}
+.invite.t-mobile-blush .names { font-family: "Great Vibes", cursive; font-size: 50px; font-weight: 400; }
+
+.invite.t-arche-sacree {
+  --paper: #FBF8F2;
+  --ink: #2C1810;
+  --accent: #6E2E3C;
+  --frame: inset 18mm 22mm 18mm 22mm #FBF8F2, inset 19mm 23mm 19mm 23mm #6E2E3C;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, transparent 0 42%, #6E2E3C 42% 43%, transparent 43%),
+    linear-gradient(#FFFdf8, #EFE6D6);
+}
+.invite.t-arche-sacree .names { letter-spacing: 0.16em; text-transform: uppercase; font-size: 26px; }
+
+.invite.t-ardoise-argent {
+  --paper: #2C333C;
+  --ink: #F4F5F7;
+  --accent: #C5CCD6;
+  --frame: inset 0 0 0 7px #2C333C, inset 0 0 0 8px #C5CCD6;
+  background-image:
+    linear-gradient(rgba(197, 204, 214, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 204, 214, 0.18) 1px, transparent 1px),
+    linear-gradient(#3A424C, #1C222A);
+  background-size: 18px 18px, 18px 18px, auto;
+}
+.invite.t-ardoise-argent .names { font-family: Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; font-size: 26px; }
+.invite.t-ardoise-argent .kind, .invite.t-ardoise-argent .when, .invite.t-ardoise-argent .where, .invite.t-ardoise-argent .rsvp { color: #C5CCD6; }
+
+body.invitations article.invite[class*="look-"] {
+  background: var(--paper);
+  background-image: none;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(44, 24, 16, 0.14);
+}
+.invite .cover-front,
+.invite .cover-back,
+.invite .page.right { background: var(--paper); color: var(--ink); }
+.invite .cover-front .names {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+  color: var(--ink);
+}
+.invite .cover-front .kind,
+.invite .cover-front .when,
+.invite .cover-front .where {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--ink);
+}
+.invite .crest { position: absolute; top: 11mm; left: 50%; width: 32mm; height: 32mm; transform: translateX(-50%); z-index: 4; }
+.invite .ribbon { position: absolute; left: 0; right: 0; width: 100%; z-index: 5; }
+.invite .bow { z-index: 6; }
+.invite .plate { z-index: 3; }
+.invite .lace { position: absolute; left: 0; right: 0; bottom: 0; height: 48mm; z-index: 4; }
+.invite.look-lace .ribbon { top: 56%; bottom: auto; height: 16mm; transform: translateY(-50%); }
+.invite.look-lace .bow { top: 56%; bottom: auto; width: 86%; transform: translate(-50%, -46%); }
+.invite.look-lace .cover-copy { position: absolute; top: 22mm; left: 14mm; right: 14mm; z-index: 6; }
+.invite.look-cartouche .cover-copy { position: absolute; inset: 28mm 22mm; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.invite.look-blush .bow { bottom: 16mm; top: auto; width: 50%; }
+.invite.look-blush .cover-copy { position: absolute; top: 28mm; left: 14mm; right: 14mm; z-index: 6; }
+.invite.look-blush .cover-front { box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9px var(--accent), inset 0 0 0 13px var(--paper), inset 0 0 0 14px var(--accent); }
+.invite.look-pocket .bow { top: 16mm; bottom: auto; width: 34%; }
+.invite.look-pocket .cover-copy { position: absolute; top: 52mm; left: 16mm; right: 16mm; z-index: 6; }
+.invite.look-arch .bow { bottom: 18mm; top: auto; width: 40%; }
+.invite.look-arch .cover-copy { position: absolute; top: 52mm; left: 18mm; right: 18mm; z-index: 6; }
+.invite.look-vignette .cover-copy { position: absolute; inset: 32mm 18mm; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.invite.look-vignette .cover-front .names { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 42px; letter-spacing: 0.04em; }
+.invite:not(.is-open) .spread { visibility: hidden; }
+.invite .booklet { position: absolute; inset: 0; perspective: 1800px; }
+.invite .spread { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.invite .page.right { grid-column: 2; width: auto; max-width: none; justify-content: center; padding: 12mm 8mm; }
+.invite .cover {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  transition: transform 0.85s ease, width 0.85s ease;
+  z-index: 5;
+}
+.invite.is-open .cover { width: 50%; transform: none; }
+.invite.is-open .cover-front { visibility: hidden; }
+.invite.is-open .cover-back { transform: none; backface-visibility: visible; }
+.invite .cover-front,
+.invite .cover-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 16mm 12mm;
+}
+.invite .cover-back { transform: rotateY(180deg); }
+.invite .cover-front {
+  box-shadow: inset 0 0 0 9px var(--paper), inset 0 0 0 11px var(--accent), inset 0 0 0 16px var(--paper);
+}
+.invite .mono-letters { font-family: "Great Vibes", cursive; font-size: 64px; line-height: 1; margin: 6mm 0 0; }
+.invite.is-open .spread::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(0,0,0,0.16), transparent 45%, rgba(255,255,255,0.2) 50%, transparent 55%, rgba(0,0,0,0.12));
+  pointer-events: none; z-index: 4;
+}
+#preview .invite.is-open,
+#invFull .invite.is-open { overflow: visible; width: 296mm; height: 210mm; }
+#preview { overflow: visible; }
+#preview .invite.is-open { transform: scale(0.44); transform-origin: top center; margin-bottom: calc(210mm * -0.56); }
+
+@media print {
+  .invite { box-shadow: var(--frame); }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panneau · Elly's Events</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Elly's Events">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin-body">
+  <form id="login" class="login-card">
+    <p class="kicker">Elly's Events</p>
+    <h1>Panneau</h1>
+    <label>Email<input name="email" type="email" required autocomplete="username"></label>
+    <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn btn-solid" type="submit">Entrer</button>
+    <p class="error" id="loginError"></p>
+  </form>
+  <div id="app" class="admin-shell" hidden>
+    <aside class="side">
+      <strong>Elly's Events</strong>
+      <button type="button" data-panel="home" aria-pressed="true">Accueil</button>
+      <button type="button" data-panel="services">Services</button>
+      <button type="button" data-panel="gallery">Galerie</button>
+      <button type="button" data-panel="invitations">Invitations</button>
+      <button type="button" data-panel="reviews">Avis</button>
+      <button type="button" data-panel="bookings">Réservations</button>
+      <button type="button" data-panel="contact">Contact</button>
+      <button type="button" data-panel="videos">Vidéos</button>
+      <button type="button" data-panel="social">Réseaux Sociaux</button>
+      <button type="button" data-panel="qr">QR Code</button>
+      <button type="button" data-panel="settings">Paramètres</button>
+      <button type="button" data-panel="password">Mot de passe</button>
+      <button type="button" id="logout">Sortir</button>
+      <a href="/">Voir le site</a>
+    </aside>
+    <main class="main-panel" id="panel"></main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/invitation-catalog.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

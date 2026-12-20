@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitations · Elly's Events</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Elly's Events">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/invitations-cards.css">
+  <link rel="stylesheet" href="/css/invitation-luxury.css">
+</head>
+<body class="luxe invitations">
+  <header class="bar is-solid" id="topbar">
+    <button class="menu-btn" type="button" data-i18n="menu">Menu</button>
+    <a class="brand" href="/">ELLY'S EVENTS</a>
+    <nav class="nav">
+      <a href="/" data-i18n="navHome"></a>
+      <a href="/services" data-i18n="navServices"></a>
+      <a href="/galerie" data-i18n="navGallery"></a>
+      <a href="/invitations" data-i18n="navInvitations">Invitations</a>
+      <a href="/avis" data-i18n="navReviews"></a>
+      <a href="/contact" data-i18n="navContact"></a>
+    </nav>
+    <span class="langs"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></span>
+  </header>
+  <main>
+    <section class="inv-hero">
+      <div>
+        <h1 id="invTitle">Nos Invitations</h1>
+        <p id="invSub">Des faire-part élégants et personnalisés pour chaque occasion</p>
+      </div>
+    </section>
+    <section class="inv-stage">
+      <div class="wrap">
+        <div class="inv-tabs" id="invTabs"></div>
+        <div class="inv-thumbs" id="invThumbs"></div>
+        <p class="empty" id="invEmpty" hidden></p>
+        <div class="inv-work" id="invWork">
+          <div class="inv-preview" id="preview"></div>
+          <form class="inv-form" id="invForm">
+            <label><span id="labNames">Noms</span><input id="fldNames" name="names" autocomplete="name"></label>
+            <label><span id="labDate">Date</span><input id="fldDate" name="date" type="date"></label>
+            <label><span id="labTime">Heure</span><input id="fldTime" name="time" type="time"></label>
+            <label><span id="labPlace">Lieu</span><input id="fldPlace" name="place"></label>
+            <label><span id="labMessage">Message</span><textarea id="fldMessage" name="message" rows="3"></textarea></label>
+            <label><span id="labRsvp">RSVP</span><input id="fldRsvp" name="rsvp"></label>
+          </form>
+        </div>
+        <div class="inv-actions">
+          <button class="btn" type="button" id="fullBtn">Aperçu plein écran</button>
+          <button class="btn btn-solid" type="button" id="printBtn">Imprimer / Télécharger PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer home-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-logo">ELLY'S EVENTS</p>
+        <p id="footTag"></p>
+        <p id="footDesc"></p>
+      </div>
+      <div>
+        <p class="foot-label" id="footLinksLabel">Liens</p>
+        <nav class="foot-links">
+          <a href="/" data-i18n="navHome"></a>
+          <a href="/services" data-i18n="navServices"></a>
+          <a href="/galerie" data-i18n="navGallery"></a>
+          <a href="/invitations" data-i18n="navInvitations">Invitations</a>
+          <a href="/avis" data-i18n="navReviews"></a>
+          <a href="/contact" data-i18n="navContact"></a>
+        </nav>
+      </div>
+      <div>
+        <p class="foot-label" id="footContactLabel">Contact</p>
+        <p id="footPhone"></p>
+        <p id="footEmail"></p>
+        <p id="footAddress"></p>
+        <nav class="socials" id="socials"></nav>
+      </div>
+    </div>
+    <div class="foot-bar" data-i18n="rights">© 2024 Elly's Events. Tous droits réservés.</div>
+  </footer>
+  <div class="inv-full" id="invFull" hidden>
+    <button type="button" class="inv-full-x" id="fullClose">×</button>
+    <div class="sheet" id="fullSheet"></div>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/invitation-catalog.js"></script>
+  <script src="/js/invitations.js"></script>
+</body>
+</html>

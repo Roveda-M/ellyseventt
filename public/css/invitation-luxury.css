@@ -1,0 +1,83 @@
+body.invitations article.invite[class*="t-"] {
+  padding: 28mm 16mm 22mm;
+}
+body.invitations article.invite[class*="t-"] .sheet {
+  width: min(78%, 34ch);
+  z-index: 5;
+}
+body.invitations article.invite[class*="t-"] .flor,
+body.invitations article.invite[class*="t-"] .plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body.invitations article.invite[class*="t-"] .names {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-style: normal;
+}
+body.invitations article.invite[class*="t-"] .kind {
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: normal;
+}
+body.invitations article.invite[class*="t-"] .when,
+body.invitations article.invite[class*="t-"] .where,
+body.invitations article.invite[class*="t-"] .rsvp {
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+body.invitations article.invite[class*="t-"] .rule span {
+  background: currentColor;
+  height: 1px;
+  box-shadow: none;
+}
+
+.invite.t-classique-dore { color: #3a2a1a; background: radial-gradient(ellipse at 50% 0%, rgba(184,134,11,.22), transparent 46%), repeating-linear-gradient(0deg, rgba(184,134,11,.06) 0 1px, transparent 1px 8px), linear-gradient(#fbf6ee, #f0e2cc); box-shadow: inset 0 0 0 11px #fbf6ee, inset 0 0 0 12.5px #b8860b; }
+.invite.t-romantique-floral { color: #6e3b45; background: radial-gradient(ellipse at 20% 80%, rgba(183,110,121,.28), transparent 42%), radial-gradient(ellipse at 80% 10%, rgba(244,214,214,.7), transparent 40%), linear-gradient(#fff6f4, #f6e4e2); }
+.invite.t-moderne-minimaliste { color: #3a2a1a; background: linear-gradient(90deg, rgba(184,134,11,.16), transparent 18%), linear-gradient(#f7f3ea, #f7f3ea); box-shadow: inset 14px 0 0 #b8860b; }
+.invite.t-moderne-minimaliste .sheet { align-items: flex-start; text-align: left; }
+.invite.t-jardin-enchante { color: #314232; background: radial-gradient(ellipse at 50% 100%, rgba(110,143,98,.28), transparent 46%), linear-gradient(#f4f7f0, #e4eee4); }
+.invite.t-royal-luxe { color: #4a3418; background: radial-gradient(ellipse at 50% 50%, rgba(184,134,11,.16), transparent 55%), repeating-linear-gradient(45deg, rgba(184,134,11,.05) 0 1px, transparent 1px 10px), linear-gradient(#f8f1e3, #ead7b4); }
+
+.invite.t-promesse-eternelle { color: #6a3140; background: radial-gradient(ellipse at 50% 20%, rgba(243,210,164,.45), transparent 36%), linear-gradient(#fff1f3, #f8d5dc); }
+.invite.t-soiree-chic { color: #f8e7ea; background: radial-gradient(ellipse at 50% 0%, rgba(183,110,121,.45), transparent 40%), linear-gradient(#4a2a34, #2a181e); }
+.invite.t-douceur-pastel { color: #7a4a56; background: linear-gradient(160deg, #fff6f8, #f3e4ea 45%, #e7f3ef); }
+.invite.t-elegance-parisienne { color: #5c3340; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.7), transparent 30%), linear-gradient(#fbf4f2, #f3e0e4); }
+.invite.t-lumiere-amour { color: #6a3140; background: radial-gradient(ellipse at 50% 30%, rgba(243,210,164,.4), transparent 42%), linear-gradient(#fff7f4, #f6d7cf); }
+
+.invite.t-fete-royale { color: #f8ebd6; background: radial-gradient(ellipse at 50% 0%, rgba(226,182,87,.35), transparent 40%), linear-gradient(#6e2430, #3d1218); }
+.invite.t-anniversaire-chic { color: #6e2430; background: radial-gradient(ellipse at 80% 20%, rgba(226,182,87,.35), transparent 36%), linear-gradient(#fff6ea, #f6e0c8); }
+.invite.t-garden-party { color: #314232; background: linear-gradient(180deg, #f7f3ea, #e7f0df 60%, #f8e7ea); }
+.invite.t-nuit-etoilee { color: #f8ebd6; background: radial-gradient(ellipse at 50% 18%, rgba(226,182,87,.2), transparent 28%), linear-gradient(#1c2740, #0e1628); }
+.invite.t-joyeux-classique { color: #6e2430; background: linear-gradient(135deg, #fff4ea, #f8d5dc 50%, #f7e7c4); }
+
+.invite.t-petit-ange { color: #3e5c54; background: radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.8), transparent 32%), linear-gradient(#f3faf6, #dceee6); }
+.invite.t-bienvenue-bebe { color: #7a5348; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.7), transparent 30%), linear-gradient(#fff5ee, #f6dfd2); }
+.invite.t-douceur-celeste { color: #5c4a6e; background: radial-gradient(ellipse at 70% 16%, rgba(255,255,255,.75), transparent 28%), linear-gradient(#f7f3fb, #e4d8f0); }
+.invite.t-jardin-de-roses { color: #8c5962; background: radial-gradient(ellipse at 50% 100%, rgba(228,160,176,.35), transparent 42%), linear-gradient(#fff5f7, #f8e0e6); }
+.invite.t-etoile-filante { color: #3d5570; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.8), transparent 30%), linear-gradient(#f4f8fc, #d5e4f2); }
+
+.invite.t-sacre-solennel { color: #f4ead8; background: linear-gradient(#1a2744, #121a30); }
+.invite.t-lumiere-divine { color: #3a2a1a; background: radial-gradient(ellipse at 50% 0%, rgba(184,134,11,.18), transparent 40%), linear-gradient(#fbf7f0, #f0e6d4); }
+.invite.t-tradition-noble { color: #f8ebd6; background: linear-gradient(#5c1e2a, #3a1218); }
+.invite.t-purete { color: #e8f0e6; background: linear-gradient(#1e3328, #14241c); }
+.invite.t-harmonie { color: #243028; background: radial-gradient(ellipse at 50% 100%, rgba(154,175,138,.35), transparent 46%), linear-gradient(#f4f7f1, #e3ebdd); }
+
+.invite.t-business-premium { color: #f4ead8; background: linear-gradient(180deg, #1a1a2e, #12121f); }
+.invite.t-conference-prestige { color: #f4ead8; background: linear-gradient(90deg, #c9a96e 0 8px, #1a1a2e 8px); }
+.invite.t-conference-prestige .sheet { align-items: flex-start; text-align: left; margin-left: 10mm; }
+.invite.t-gala-elegant { color: #f4ead8; background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,.2), transparent 36%), linear-gradient(#242424, #141414); }
+.invite.t-seminaire-moderne { color: #f4ead8; background: linear-gradient(rgba(201,169,110,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(201,169,110,.14) 1px, transparent 1px), linear-gradient(#1a1a2e, #1a1a2e); background-size: 22px 22px, 22px 22px, auto; }
+.invite.t-cocktail-corporate { color: #f4ead8; background: radial-gradient(ellipse at 50% 100%, rgba(201,169,110,.18), transparent 42%), linear-gradient(#1a1a2e, #101018); }
